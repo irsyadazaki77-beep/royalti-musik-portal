@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal Data & Referensi — Regulasi Hak Cipta & Royalti Musik Digital | Kelompok 2 SI-08-03</title>
+  <meta
+    name="description"
+    content="Portal pendamping presentasi BBK2BAB2 Kelompok 2 (SI-08-03) Telkom University: Data LMKN 2025, Matriks UU No. 28/2014 & PP No. 56/2021, Dossier Kasus Bilang Saja, Arsitektur PDLM-SILM, dan Bank Q&A Dosen."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="container">
+    <!-- TOP WINDOW HERO (Matched to Canva Slide 1) -->
+    <header class="window-card">
+      <div class="window-topbar">
+        <div class="window-dots" aria-hidden="true">
+          <span class="dot red"></span>
+          <span class="dot yellow"></span>
+          <span class="dot green"></span>
+        </div>
+        <div class="topbar-meta">TUGAS BESAR • SI-08-03 • KELOMPOK 2 • DATA APPENDIX</div>
+      </div>
+
+      <div class="hero-body">
+        <div>
+          <span class="pill blue">BBK2BAB2 • ETIKA PROFESI, REGULASI TI &amp; HKI</span>
+          <h1 class="hero-title">Regulasi Hak Cipta &amp; Tata Kelola Royalti Musik Digital</h1>
+          <p class="hero-subtitle">
+            Portal data dasar &amp; referensi primer untuk mendukung presentasi: tinjauan
+            <strong>UU No. 28/2014</strong>, <strong>PP No. 56/2021</strong>, studi kasus
+            <strong>Sengketa Lagu “Bilang Saja” (2023–2026)</strong>, dan arsitektur
+            <strong>PDLM–SILM</strong> bagi profesi Sistem Informasi.
+          </p>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <span class="pill green">S1 Sistem Informasi • FRI • Telkom University 2026</span>
+            <span class="pill yellow">10 Slide Canva → Verified Data Backup</span>
+          </div>
+        </div>
+
+        <div class="hero-actions">
+          <button type="button" class="btn btn-yellow" id="open-qr-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v3h-3M14 20h7"/>
+            </svg>
+            Buat QR Code Canva
+          </button>
+          <button type="button" class="btn btn-pink" id="jump-qa-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+            </svg>
+            Mode Sidang: Bank Q&amp;A Dosen
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- STICKY COMMAND DECK: INSTANT SEARCH + QUICK CHIPS + NAVIGATION TABS -->
+    <nav class="command-deck" aria-label="Navigasi dan Pencarian Cepat">
+      <div class="search-row">
+        <div class="search-box">
+          <span class="search-icon" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+          </span>
+          <input
+            type="search"
+            id="global-search"
+            class="search-input"
+            placeholder="Cari cepat saat ditanya dosen: mis. Rp70,44 M, Pasal 23, 825 K, ISWC, NO..."
+            autocomplete="off"
+          />
+          <span class="search-kbd" id="search-kbd">/</span>
+          <button type="button" class="search-clear" id="search-clear">Reset</button>
+        </div>
+      </div>
+
+      <div class="quick-chips" aria-label="Pintasan Topik Kritis">
+        <span class="chip-label">Cari Cepat:</span>
+        <button type="button" class="chip" data-query="70,44">Rp70,44 M Unclaimed</button>
+        <button type="button" class="chip" data-query="Pasal 23">Pasal 23(5)</button>
+        <button type="button" class="chip" data-query="825 K">Kasasi MA 825 K</button>
+        <button type="button" class="chip" data-query="37/PUU">MK 37/PUU-XXIII/2025</button>
+        <button type="button" class="chip" data-query="PDLM">PDLM V2 &amp; SILM</button>
+        <button type="button" class="chip" data-query="ISWC">ISWC vs ISRC</button>
+        <button type="button" class="chip" data-query="ultimum remedium">Ultimum Remedium</button>
+      </div>
+
+      <div class="nav-tabs" role="tablist">
+        <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="ringkasan">
+          01 • Data Royalti &amp; Tim
+        </button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="regulasi">
+          02 • Matriks UU 28/2014 &amp; PP 56/2021 <span class="tab-badge" id="badge-regulasi">11</span>
+        </button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="kasus">
+          03 • Dossier Kasus “Bilang Saja” <span class="tab-badge">7</span>
+        </button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="arsitektur">
+          04 • Arsitektur PDLM–SILM &amp; Glosarium
+        </button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="qa">
+          05 • Bank Q&amp;A Dosen &amp; Pustaka <span class="tab-badge">8</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- LIVE SEARCH RESULTS PANEL -->
+    <section id="search-results-panel" class="nb-card search-results-panel" aria-live="polite">
+      <div class="nb-card-darkhead yellow-text">
+        <span>Hasil Pencarian Lintas Bagian</span>
+        <span id="search-count">0 ditemukan</span>
+      </div>
+      <div id="search-results-list"></div>
+    </section>
+
+    <!-- MAIN CONTENT TABS -->
+    <main id="tab-content">
+      <!-- TAB 1: RINGKASAN & DATA ROYALTI -->
+      <section id="panel-ringkasan" class="tab-panel">
+        <div class="section-head">
+          <div>
+            <span class="pill yellow">Backup Slide 1, 2 &amp; 3</span>
+            <h2 class="section-title">Data Penghimpunan, Penyaluran &amp; Kesenjangan Royalti (2025)</h2>
+          </div>
+          <span class="text-xs muted font-mono">Sumber Primer: LMKN (2026b) • Handradjasa et al. (2023)</span>
+        </div>
+
+        <!-- 3 KPI Cards -->
+        <div class="grid-3" id="kpi-grid"></div>
+
+        <!-- Visual Breakdown + Methodology Note -->
+        <div class="grid-2 mt-16">
+          <article class="nb-card">
+            <div class="nb-card-darkhead yellow-text">
+              <span>Rincian Dana Unclaimed (Rp70,44 M)</span>
+              <span>Slide 2 Backup</span>
+            </div>
+            <div class="nb-card-body">
+              <p class="text-sm" style="margin-top:0;">
+                Dari total <strong>Rp70,44 miliar</strong> dana royalti yang belum diklaim karena pemilik hak belum teridentifikasi:
+              </p>
+              <div class="bar-track" aria-label="Proporsi Unclaimed Digital dan Analog">
+                <div class="bar-seg" style="width: 77.2%; background: var(--pastel-blue);">
+                  Digital: Rp54,39 M (77,2%)
+                </div>
+                <div class="bar-seg" style="width: 22.8%; background: var(--pastel-yellow);">
+                  Analog: Rp16,05 M (22,8%)
+                </div>
+              </div>
+              <ul class="text-sm" style="padding-left: 18px; margin: 12px 0 0;">
+                <li><strong>Mayoritas di kanal digital (77,2%):</strong> membuktikan problem utama bukan lagi sekadar penarikan uang, melainkan <em>metadata matching</em> (kode ISWC/ISRC &amp; kepemilikan LMK).</li>
+                <li><strong>Dampak hukum &amp; kepercayaan:</strong> dana mengendap memicu ketidakpuasan pencipta terhadap skema kolektif dan mendorong tuntutan <em>direct licensing</em>.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="nb-card">
+            <div class="nb-card-darkhead">
+              <span>Catatan Klarifikasi Angka (Jika Ditanya Dosen)</span>
+              <span>Audit Data</span>
+            </div>
+            <div class="nb-card-body">
+              <p class="text-sm" style="margin-top:0;">
+                <strong>Mengapa Rp151,83 M + Rp70,44 M = Rp222,27 M sedangkan penghimpunan ditulis “&gt; Rp200 M”?</strong>
+              </p>
+              <ol class="text-sm" style="padding-left: 18px; margin: 8px 0 0;">
+                <li>Angka penghimpunan 2025 dilaporkan sebagai <strong>lebih dari Rp200 miliar</strong> (<em>&gt; Rp200 M</em>), bukan tepat Rp200 M.</li>
+                <li>Dana <em>unclaimed</em> sebesar Rp70,44 M mencakup akumulasi dana belum teridentifikasi lintas periode/kanal digital &amp; analog yang belum dapat dicairkan.</li>
+                <li>Berdasarkan <strong>UU No. 28/2014 Ps. 91</strong>, LMK/LMKN juga memiliki batas maksimal biaya operasional sebesar <strong>20%</strong> dari total penghimpunan.</li>
+              </ol>
+            </div>
+          </article>
+        </div>
+
+        <!-- Research Questions Mapping (Slide 3) -->
+        <div class="mt-16">
+          <div class="section-head">
+            <div>
+              <span class="pill blue">Slide 3 • Rumusan Masalah &amp; Tujuan</span>
+              <h3 class="section-title" style="font-size: 1.2rem;">Peta Jawaban Rumusan Masalah di Portal Ini</h3>
+            </div>
+          </div>
+          <div class="grid-3" id="rm-grid"></div>
+        </div>
+
+        <!-- Team Members (Slide 1) -->
+        <div class="mt-16">
+          <div class="section-head">
+            <div>
+              <span class="pill green">Slide 1 • Tim Penyaji</span>
+              <h3 class="section-title" style="font-size: 1.2rem;">Kelompok 2 • SI-08-03 (Penanggung Jawab Materi)</h3>
+            </div>
+          </div>
+          <div class="grid-4" id="team-grid"></div>
+        </div>
+      </section>
+
+      <!-- TAB 2: MATRIKS REGULASI -->
+      <section id="panel-regulasi" class="tab-panel hidden">
+        <div class="section-head">
+          <div>
+            <span class="pill green">Backup Slide 4 &amp; 5</span>
+            <h2 class="section-title">Matriks Pasal Lengkap: UU No. 28/2014 &amp; PP No. 56/2021</h2>
+          </div>
+          <button type="button" class="btn btn-sm btn-yellow" id="toggle-all-reg">Buka Semua Pasal</button>
+        </div>
+
+        <div class="filter-row" id="reg-filters">
+          <button type="button" class="filter-pill active" data-filter="all">Semua Pasal (11)</button>
+          <button type="button" class="filter-pill" data-filter="uu">UU No. 28/2014</button>
+          <button type="button" class="filter-pill" data-filter="pp">PP No. 56/2021</button>
+          <button type="button" class="filter-pill" data-filter="konflik">Titik Benturan Norma</button>
+          <button type="button" class="filter-pill" data-filter="si">Berdampak Langsung ke SI</button>
+        </div>
+
+        <div class="accordion-list" id="reg-list"></div>
+
+        <!-- Norm Conflict Table -->
+        <div class="mt-16">
+          <h3 style="margin-bottom: 10px;">Perbandingan Norma: Direct Licensing vs Collective Licensing</h3>
+          <div class="table-wrap">
+            <table class="nb-table">
+              <thead>
+                <tr>
+                  <th>Aspek</th>
+                  <th>UU 28/2014 Pasal 9 ayat (2)–(3)</th>
+                  <th>UU 28/2014 Pasal 23 ayat (5) &amp; PP 56/2021</th>
+                  <th>Penegasan MA (825 K/2025) &amp; MK (37/PUU-XXIII/2025)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Mekanisme Izin</strong></td>
+                  <td>Setiap penggunaan komersial wajib izin Pencipta/Pemegang Hak Cipta (<em>direct license</em>).</td>
+                  <td>Pertunjukan komersial boleh tanpa izin awal sepanjang membayar royalti via LMK/LMKN (<em>blanket license</em>).</td>
+                  <td>Pasal 23(5) berlaku sebagai skema pertunjukan kolektif agar musisi tidak terhambat tampil.</td>
+                </tr>
+                <tr>
+                  <td><strong>Subjek Penanggung Jawab</strong></td>
+                  <td>Umum: “Setiap Orang” yang melaksanakan hak ekonomi.</td>
+                  <td>Layanan publik komersial membayar melalui LMKN (Ps. 3 PP 56/2021).</td>
+                  <td>Frasa “Setiap Orang” Ps. 23(5) mencakup <strong>penyelenggara pertunjukan komersial</strong> (EO/venue), bukan penyanyi pribadi.</td>
+                </tr>
+                <tr>
+                  <td><strong>Sanksi Pidana (Ps. 113)</strong></td>
+                  <td>Pelanggaran tanpa hak/izin terancam pidana penjara &amp; denda.</td>
+                  <td>Mendorong penyelesaian administratif/kelembagaan melalui LMK.</td>
+                  <td>Pidana wajib menjadi <strong><em>ultimum remedium</em></strong> (upaya terakhir) setelah pendekatan perdata/restoratif.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: DOSSIER KASUS BILANG SAJA -->
+      <section id="panel-kasus" class="tab-panel hidden">
+        <div class="section-head">
+          <div>
+            <span class="pill pink">Backup Slide 6 &amp; 7</span>
+            <h2 class="section-title">Dossier Sengketa Lagu “Bilang Saja” (2023–2026)</h2>
+          </div>
+          <span class="text-xs muted font-mono">Ari Bias vs Agnez Mo &amp; HW Group</span>
+        </div>
+
+        <!-- 3 Parties -->
+        <div class="grid-3 mb-12" id="parties-grid"></div>
+
+        <!-- Timeline -->
+        <h3 style="margin: 18px 0 10px;">Kronologi &amp; Pertimbangan Hukum Hakim (Klik untuk Detail Putusan)</h3>
+        <div class="timeline" id="case-timeline"></div>
+
+        <!-- 3 System Gaps -->
+        <div class="mt-16">
+          <div class="section-head">
+            <div>
+              <span class="pill dark">Slide 7 • Akar Masalah Teknis</span>
+              <h3 class="section-title" style="font-size: 1.2rem;">3 Celah Tata Kelola Sistem Informasi di Balik Sengketa</h3>
+            </div>
+          </div>
+          <div class="grid-3" id="gaps-grid"></div>
+        </div>
+      </section>
+
+      <!-- TAB 4: ARSITEKTUR PDLM-SILM & GLOSARIUM -->
+      <section id="panel-arsitektur" class="tab-panel hidden">
+        <div class="section-head">
+          <div>
+            <span class="pill blue">Backup Slide 7, 8 &amp; 9 (Lampiran 2)</span>
+            <h2 class="section-title">Arsitektur Integrasi PDLM–SILM &amp; Implikasi Profesi SI</h2>
+          </div>
+        </div>
+
+        <p class="text-sm muted" style="margin-top:0;">
+          Klik salah satu komponen di alur arsitektur bawah ini untuk membandingkan kondisi saat ini (<em>As-Is</em>) dan rancangan solusi perbaikan (<em>To-Be</em>):
+        </p>
+
+        <div class="arch-flow" id="arch-flow"></div>
+
+        <article class="nb-card mb-12" id="arch-detail-card">
+          <div class="nb-card-darkhead yellow-text">
+            <span id="arch-detail-title">Detail Komponen Arsitektur</span>
+            <span id="arch-detail-step">Pilih Node</span>
+          </div>
+          <div class="nb-card-body" id="arch-detail-body"></div>
+        </article>
+
+        <!-- SI Roles (Slide 8) -->
+        <div class="mt-16">
+          <h3 style="margin-bottom: 10px;">4 Implikasi bagi Profesi Sistem Informasi (Slide 8)</h3>
+          <div class="grid-2" id="si-roles-grid"></div>
+        </div>
+
+        <!-- Recommendations (Slide 9) -->
+        <div class="mt-16">
+          <h3 style="margin-bottom: 10px;">Saran Perbaikan Tata Kelola (Slide 9)</h3>
+          <div class="grid-3" id="recs-grid"></div>
+        </div>
+
+        <!-- Technical & Legal Glossary -->
+        <div class="mt-16">
+          <div class="section-head">
+            <div>
+              <span class="pill yellow">Kamus Cepat Saat Sidang</span>
+              <h3 class="section-title" style="font-size: 1.2rem;">Glosarium Istilah Teknis SI &amp; Istilah Hukum</h3>
+            </div>
+          </div>
+          <div class="grid-2" id="glossary-grid"></div>
+        </div>
+      </section>
+
+      <!-- TAB 5: BANK Q&A DOSEN & DAFTAR PUSTAKA -->
+      <section id="panel-qa" class="tab-panel hidden">
+        <div class="section-head">
+          <div>
+            <span class="pill pink">Persiapan Tanya Jawab Kritis</span>
+            <h2 class="section-title">Simulasi Pertanyaan Rinci Dosen &amp; Kunci Jawaban</h2>
+          </div>
+          <button type="button" class="btn btn-sm btn-yellow" id="toggle-all-qa">Buka Semua Jawaban</button>
+        </div>
+
+        <div class="accordion-list" id="qa-list"></div>
+
+        <div class="mt-16">
+          <div class="section-head">
+            <div>
+              <span class="pill green">Verifikasi Sumber</span>
+              <h3 class="section-title" style="font-size: 1.2rem;">Daftar Pustaka &amp; Portal Resmi</h3>
+            </div>
+          </div>
+          <div class="nb-card">
+            <div class="nb-card-body" id="refs-list"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div>
+        <strong>Kelompok 2 • SI-08-03</strong> — BBK2BAB2 Etika Profesi, Regulasi TI &amp; HKI • S1 Sistem Informasi Telkom University 2026
+      </div>
+      <div class="font-mono text-xs">
+        Portal Pendamping Data PPT Canva • Tekan <kbd>/</kbd> untuk cari cepat
+      </div>
+    </footer>
+  </div>
+
+  <!-- QR CODE GENERATOR MODAL -->
+  <div class="modal-backdrop" id="qr-modal" role="dialog" aria-modal="true" aria-labelledby="qr-modal-title">
+    <div class="modal-card">
+      <div class="window-topbar">
+        <div class="window-dots" aria-hidden="true">
+          <span class="dot red"></span>
+          <span class="dot yellow"></span>
+          <span class="dot green"></span>
+        </div>
+        <span class="topbar-meta" id="qr-modal-title">Generator QR Code untuk Slide Canva</span>
+        <button type="button" class="btn btn-sm" id="close-qr-btn">Tutup ✕</button>
+      </div>
+      <div class="nb-card-body">
+        <p class="text-sm" style="margin-top:0;">
+          Setelah website ini di-deploy (mis. ke Vercel / GitHub Pages), tempel link URL-nya di bawah untuk menghasilkan QR Code siap tempel di Canva:
+        </p>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <input
+            type="url"
+            id="qr-url-input"
+            class="search-input"
+            style="padding: 9px 12px; flex:1;"
+            placeholder="https://royalti-musik-si0803.vercel.app"
+          />
+          <button type="button" class="btn btn-yellow" id="qr-generate-btn">Perbarui QR</button>
+        </div>
+
+        <div class="qr-preview-box">
+          <div id="qr-canvas-container"></div>
+          <div class="font-mono text-xs mt-12" id="qr-caption" style="text-align:center; word-break:break-all;"></div>
+        </div>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:flex-end;">
+          <button type="button" class="btn btn-blue" id="qr-download-svg">Unduh SVG</button>
+          <button type="button" class="btn btn-green" id="qr-download-png">Unduh PNG (Siap Canva)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./vendor/qrcode.js"></script>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
