@@ -140,17 +140,17 @@ export const REGULATIONS = [
   {
     id: "uu-ps-1",
     law: "UU 28/2014",
-    pasal: "Pasal 1 angka 1 & angka 21",
-    title: "Sifat Deklaratif Hak Cipta & Definisi Royalti",
+    pasal: "Pasal 1 angka 1, 6 & 21",
+    title: "Sifat Deklaratif, Pelaku Pertunjukan & Definisi Royalti",
     category: ["uu", "dasar"],
     summary:
-      "Hak Cipta adalah hak eksklusif pencipta yang timbul secara otomatis berdasarkan prinsip deklaratif setelah ciptaan diwujudkan dalam bentuk nyata. Royalti adalah imbalan atas pemanfaatan hak ekonomi ciptaan atau produk hak terkait yang diterima oleh pencipta atau pemilik hak terkait.",
-    verbatimLabel: "Inti Normatif (UU No. 28 Tahun 2014)",
+      "Pasal 1 angka 1 menegaskan Hak Cipta timbul otomatis berdasarkan prinsip deklaratif setelah ciptaan diwujudkan dalam bentuk nyata. Pasal 1 angka 6 mendefinisikan Pelaku Pertunjukan (dasar pemisahan penyanyi vs penyelenggara acara pada Kasasi MA 825 K/2025). Pasal 1 angka 21 mendefinisikan Royalti sebagai imbalan atas pemanfaatan hak ekonomi.",
+    verbatimLabel: "Kutipan Pasal 1 angka 6 UU No. 28/2014",
     verbatim:
-      "Hak eksklusif timbul otomatis saat ciptaan diwujudkan dalam bentuk nyata—bukan sejak didaftarkan (berbeda dengan paten/merek yang bersifat konstitutif). Royalti menjadi imbalan atas pemanfaatan hak ekonomi melalui izin langsung maupun lisensi kolektif LMK/LMKN.",
+      "“Pelaku Pertunjukan adalah seorang atau beberapa orang yang secara sendiri-sendiri atau bersama-sama menampilkan dan mempertunjukkan suatu Ciptaan.” (Bersifat deklaratif pada angka 1, bukan konstitutif seperti paten/merek).",
     siImplication:
-      "Sistem pencatatan (e-Hak Cipta/PDLM) bukan penentu lahirnya hak, melainkan instrumen verifikasi kepemilikan dan pembuktian awal transaksi royalti.",
-    slideRef: "Slide 4"
+      "Sistem pencatatan (e-Hak Cipta/PDLM) menjadi instrumen verifikasi, sedangkan entitas penyelenggara pertunjukan (EO/venue) wajib dipisahkan dari akun artis/pelaku pertunjukan di SILM.",
+    slideRef: "Slide 4 & 7"
   },
   {
     id: "uu-ps-4-5",
