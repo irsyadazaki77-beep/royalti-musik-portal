@@ -40,9 +40,38 @@ let selectedMemberNo = PORTAL_META.members[0].no;
 let allRegExpanded = false;
 let allQaExpanded = false;
 
-// ---------- Tab Switching ----------
-function switchTab(tabId, focusElementId = null) {
+const VALID_TABS = ["ringkasan", "regulasi", "kasus", "arsitektur", "qa"];
+
+async function copyTextSafe(text) {
+  if (navigator.clipboard && window.isSecureContext) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch (_) {}
+  }
+  try {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    const ok = document.execCommand("copy");
+    document.body.removeChild(ta);
+    return ok;
+  } catch (_) {
+    return false;
+  }
+}
+
+// ---------- Tab Switching (with URL Hash History) ----------
+function switchTab(tabId, focusElementId = null, updateHash = true) {
+  if (!VALID_TABS.includes(tabId)) tabId = "ringkasan";
   activeTab = tabId;
+  if (updateHash && window.location.hash !== `#${tabId}`) {
+    history.pushState(null, "", `#${tabId}`);
+  }
   document.querySelectorAll(".tab-btn").forEach((btn) => {
     const isMatch = btn.dataset.tab === tabId;
     btn.classList.toggle("active", isMatch);
@@ -113,7 +142,7 @@ function renderTeamSection() {
   teamGrid.innerHTML = PORTAL_META.members
     .map(
       (m) => `
-      <button type="button" class="member-card ${m.no === selectedMemberNo ? "selected" : ""}" data-member-no="${m.no}">
+      <button type="button" class="member-card ${m.no === selectedMemberNo ? "selected" : ""}" data-member-no="${m.no}" aria-pressed="${m.no === selectedMemberNo ? "true" : "false"}">
         <div class="member-head ${m.color}">
           <span>ANGGOTA ${m.no} • ${escapeHtml(m.role)}</span>
           <span>${escapeHtml(m.slidesOwned)}</span>
@@ -149,7 +178,7 @@ function renderTeamSection() {
         </ul>
       </div>
       <div class="detail-box pink">
-        <strong>Pertanyaan Rawan yang Mengarah ke Bagian Ini:</strong>
+        <strong>Pertanyaan Pendalaman Terkait:</strong>
         <div style="display:flex; flex-direction:column; gap:8px; margin-top:8px;">
           ${linkedQas
             .map(
@@ -286,6 +315,7 @@ function renderArchTab() {
       type="button"
       class="arch-node ${node.id === selectedArchId ? "selected" : ""}"
       data-arch-id="${node.id}"
+      aria-pressed="${node.id === selectedArchId ? "true" : "false"}"
     >
       <span class="arch-step">${escapeHtml(node.step)}</span>
       <div class="arch-title">${escapeHtml(node.title)}</div>
@@ -379,8 +409,23 @@ function renderQaTab() {
       </button>
       <div class="acc-panel">
         <div class="detail-box green" style="margin-top:12px;">
-          <strong>Kunci Jawaban Berbasis Data:</strong><br />
+          <strong>Penjelasan Berbasis Data:</strong><br />
           ${escapeHtml(qa.answer)}
+          ${
+            qa.relatedRegIds && qa.relatedRegIds.length
+              ? `<div class="mt-12" style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+                  <span class="text-xs muted" style="font-weight:700;">Rujukan Pasal:</span>
+                  ${qa.relatedRegIds
+                    .map((regId) => {
+                      const reg = REGULATIONS.find((r) => r.id === regId);
+                      return reg
+                        ? `<button type="button" class="btn btn-sm btn-blue jump-reg-btn" data-jump-reg="${reg.id}">${escapeHtml(reg.law)} • ${escapeHtml(reg.pasal)} →</button>`
+                        : "";
+                    })
+                    .join("")}
+                </div>`
+              : ""
+          }
           <div class="mt-12" style="display:flex; align-items:center;">
             <button type="button" class="btn btn-sm btn-yellow copy-qa-btn" data-copy-qa="${qa.id}">Salin Poin Jawaban</button>
             <span class="copy-toast hidden" id="toast-${qa.id}">Tersalin!</span>
@@ -393,18 +438,30 @@ function renderQaTab() {
 
   attachAccordionHandlers(qaList);
 
+  qaList.querySelectorAll(".jump-reg-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      if (activeRegFilter !== "all") {
+        activeRegFilter = "all";
+        document.querySelectorAll("#reg-filters .filter-pill").forEach((p) => {
+          p.classList.toggle("active", p.dataset.filter === "all");
+        });
+        renderRegulations();
+      }
+      switchTab("regulasi", btn.dataset.jumpReg);
+    });
+  });
+
   qaList.querySelectorAll(".copy-qa-btn").forEach((btn) => {
     btn.addEventListener("click", async () => {
       const qa = QA_DEFENSE.find((item) => item.id === btn.dataset.copyQa);
-      if (!qa || !navigator.clipboard) return;
-      try {
-        await navigator.clipboard.writeText(`${qa.question}\n\nJawaban: ${qa.answer} (${qa.ref})`);
-        const toast = document.getElementById(`toast-${qa.id}`);
-        if (toast) {
-          toast.classList.remove("hidden");
-          setTimeout(() => toast.classList.add("hidden"), 1500);
-        }
-      } catch (_) {}
+      if (!qa) return;
+      const ok = await copyTextSafe(`${qa.question}\n\nPenjelasan: ${qa.answer} (${qa.ref})`);
+      const toast = document.getElementById(`toast-${qa.id}`);
+      if (toast) {
+        toast.textContent = ok ? "Tersalin!" : "Salin manual (tekan & tahan teks)";
+        toast.classList.remove("hidden");
+        setTimeout(() => toast.classList.add("hidden"), 1800);
+      }
     });
   });
 
@@ -592,6 +649,7 @@ function runGlobalSearch(rawQuery) {
         selectedArchId = hit.archId;
         renderArchTab();
       }
+      document.getElementById("search-results-panel").classList.remove("active");
       switchTab(hit.tab, hit.targetId);
     });
   });
@@ -733,6 +791,35 @@ function init() {
     searchInput.value = "";
     runGlobalSearch("");
     searchInput.focus();
+  });
+  document.getElementById("close-search-btn").addEventListener("click", () => {
+    document.getElementById("search-results-panel").classList.remove("active");
+  });
+
+  // Footer Copy Link
+  const copyLinkBtn = document.getElementById("copy-link-btn");
+  if (copyLinkBtn) {
+    copyLinkBtn.addEventListener("click", async () => {
+      const urlToCopy = window.location.href.split("#")[0];
+      const ok = await copyTextSafe(urlToCopy);
+      const prev = copyLinkBtn.textContent;
+      copyLinkBtn.textContent = ok ? "Link Tersalin!" : "Gagal Salin";
+      setTimeout(() => {
+        copyLinkBtn.textContent = prev;
+      }, 1500);
+    });
+  }
+
+  // Initial Hash & Back/Forward History Routing
+  const initialHash = window.location.hash.replace("#", "");
+  if (VALID_TABS.includes(initialHash)) {
+    switchTab(initialHash, null, false);
+  }
+  window.addEventListener("hashchange", () => {
+    const hashTab = window.location.hash.replace("#", "") || "ringkasan";
+    if (VALID_TABS.includes(hashTab) && hashTab !== activeTab) {
+      switchTab(hashTab, null, false);
+    }
   });
 
   // Quick chips

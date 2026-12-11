@@ -613,7 +613,8 @@ export const QA_DEFENSE = [
     tags: ["Slide 2", "Data LMKN"],
     answer:
       "Pertama, angka pada slide menyebut penghimpunan “> Rp200 M” (lebih dari 200 miliar, bukan tepat 200 miliar), sehingga total distribusi ditambah unclaimed memang bisa melampaui Rp200 M. Kedua, dalam tata kelola LMKN, dana unclaimed (Rp70,44 M) merupakan akumulasi royalti yang belum teridentifikasi pemiliknya (termasuk carry-over lintas periode atau pencatatan digital/analog yang belum diklaim), sementara UU No. 28/2014 Ps. 91 juga membatasi biaya operasional LMK/LMKN maksimal 20% dari penghimpunan.",
-    ref: "Slide 2 • LMKN (2026b) • UU No. 28/2014 Ps. 91"
+    ref: "Slide 2 • LMKN (2026b) • UU No. 28/2014 Ps. 91",
+    relatedRegIds: ["uu-ps-87-93"]
   },
   {
     id: "qa-2",
@@ -621,7 +622,8 @@ export const QA_DEFENSE = [
     tags: ["Pasal 9 vs 23(5)", "Konflik Norma"],
     answer:
       "Betul, inilah inti benturan norma yang memicu polemik direct licensing vs blanket/collective licensing. Pasal 9 ayat (2)–(3) mengatur prinsip umum hak ekonomi bahwa penggunaan komersial wajib izin Pencipta/Pemegang Hak Cipta. Namun untuk pertunjukan (performing rights), Pasal 23 ayat (5) memberi mekanisme khusus (lex specialis): penggunaan komersial dalam pertunjukan dibolehkan tanpa izin terlebih dahulu sepanjang membayar imbalan/royalti melalui LMK/LMKN. Putusan MA No. 825 K/2025 dan Putusan MK No. 37/PUU-XXIII/2025 kemudian memperjelas bahwa kewajiban kolektif ini berada pada penyelenggara pertunjukan komersial.",
-    ref: "Slide 4, 5, 7 • UU 28/2014 Ps. 9(3) & Ps. 23(5) • MK 37/PUU-XXIII/2025"
+    ref: "Slide 4, 5, 7 • UU 28/2014 Ps. 9(3) & Ps. 23(5) • MK 37/PUU-XXIII/2025",
+    relatedRegIds: ["uu-ps-8-9", "uu-ps-23-5"]
   },
   {
     id: "qa-3",
@@ -629,7 +631,8 @@ export const QA_DEFENSE = [
     tags: ["Studi Kasus", "MA 825 K/2025"],
     answer:
       "PN Niaga Jakpus (No. 92/2024) berfokus pada Pasal 9 ayat (2)–(3) dan menilai penyanyi lalai melakukan due diligence memastikan adanya izin langsung atas 3 konser (Rp500 juta × 3 = Rp1,5 M). Sebaliknya, di tingkat kasasi, MA (No. 825 K/PDT.SUS-HKI/2025) membatalkan vonis tersebut karena error in persona: merujuk Pasal 1 angka 6 dan skema kolektif LMK/LMKN, pihak yang bertanggung jawab mengurus izin dan membayar royalti konser komersial adalah penyelenggara acara (EO/promotor/venue), bukan penyanyi yang tampil.",
-    ref: "Slide 6 & 7 • PN Niaga 92/2024 • MA 825 K/PDT.SUS-HKI/2025"
+    ref: "Slide 6 & 7 • PN Niaga 92/2024 • MA 825 K/PDT.SUS-HKI/2025",
+    relatedRegIds: ["uu-ps-1", "uu-ps-8-9"]
   },
   {
     id: "qa-4",
@@ -645,7 +648,8 @@ export const QA_DEFENSE = [
     tags: ["PDLM–SILM", "PP 56/2021"],
     answer:
       "PDLM (Pusat Data Lagu dan/atau Musik) dikelola oleh DJKI (Kementerian) berisi master data lagu yang dicatatkan (Pasal 5 PP 56/2021). SILM (Sistem Informasi Lagu dan/atau Musik) dibangun oleh LMKN sebagai sistem transaksi pelaporan pemakaian, penarikan, dan distribusi royalti. Pasal 22 PP 56/2021 memberi batas waktu pembangunan maksimal 2 tahun (sampai 2023), tetapi hingga awal 2026 PDLM V2 berbasis ISWC/ISRC masih tahap percepatan dan SILM terkendala teknis serta anggaran (LMKN, 2026a).",
-    ref: "Slide 5, 7, 8 • PP 56/2021 Ps. 4–8, 22 • LMKN (2026a)"
+    ref: "Slide 5, 7, 8 • PP 56/2021 Ps. 4–8, 22 • LMKN (2026a)",
+    relatedRegIds: ["pp-ps-4-15", "pp-ps-22"]
   },
   {
     id: "qa-6",
@@ -669,7 +673,8 @@ export const QA_DEFENSE = [
     tags: ["Digital Forensics", "Audit Trail"],
     answer:
       "Dalam sengketa pertunjukan atau streaming, sering terjadi perdebatan apakah sebuah lagu benar-benar diputar, berapa kali, di venue mana, dan siapa penyelenggaranya. InfoSec & Digital Forensics berperan memastikan log pemutaran dan transaksi lisensi dicatat dalam audit trail yang aman dari manipulasi (integrity, timestamping, access control), sehingga memenuhi syarat keautentikan bukti elektronik di pengadilan.",
-    ref: "Slide 5 & 8 • UU 28/2014 Ps. 113"
+    ref: "Slide 5 & 8 • UU 28/2014 Ps. 113",
+    relatedRegIds: ["uu-ps-113"]
   }
 ];
 
