@@ -228,6 +228,9 @@ main, .tab-panel {
 .btn-sm {
   padding: 6px 11px;
   font-size: 0.78rem;
+}
+
+.search-jump {
   white-space: nowrap;
   flex-shrink: 0;
 }
@@ -646,7 +649,7 @@ main, .tab-panel {
 
 .two-col-detail {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 12px;
   margin-top: 10px;
 }
@@ -657,6 +660,8 @@ main, .tab-panel {
   border-radius: var(--radius-sm);
   background: #FAFAFA;
   font-size: 0.86rem;
+  min-width: 0;
+  overflow-wrap: break-word;
 }
 
 .detail-box.blue { background: #F0F6FF; }
@@ -1095,7 +1100,7 @@ mark {
     font-size: 0.8rem;
   }
   .grid-3, .grid-2, .grid-4, .two-col-detail {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .search-box { min-width: 0; width: 100%; }
   .nb-card, .acc-item, .hero-body > div { min-width: 0; }

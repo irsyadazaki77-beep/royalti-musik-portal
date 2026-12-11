@@ -183,7 +183,7 @@ function renderTeamSection() {
           ${linkedQas
             .map(
               (qa) => `
-            <button type="button" class="btn btn-sm" style="justify-content:flex-start; text-align:left;" data-jump-qa="${qa.id}">
+            <button type="button" class="btn btn-sm" style="justify-content:flex-start; text-align:left; white-space:normal; line-height:1.35; padding:8px 10px; width:100%;" data-jump-qa="${qa.id}">
               → ${escapeHtml(qa.question.slice(0, 95))}${qa.question.length > 95 ? "..." : ""}
             </button>
           `
@@ -472,7 +472,7 @@ function renderQaTab() {
 
   const refsEl = document.getElementById("refs-list");
   refsEl.innerHTML = `
-    <ol style="padding-left:20px; margin:0; display:flex; flex-direction:column; gap:12px;">
+    <ol style="padding-left:26px; margin:0; display:flex; flex-direction:column; gap:12px;">
       ${REFERENCES.map(
         (r) => `
         <li class="text-sm">
