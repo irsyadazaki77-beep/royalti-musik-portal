@@ -228,6 +228,8 @@ main, .tab-panel {
 .btn-sm {
   padding: 6px 11px;
   font-size: 0.78rem;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 /* Sticky Command Bar: Search + Tabs */
@@ -1061,7 +1063,7 @@ mark {
   .search-kbd {
     display: none !important;
   }
-  .chip-label {
+  .chip-label, .desktop-only {
     display: none;
   }
   .quick-chips {

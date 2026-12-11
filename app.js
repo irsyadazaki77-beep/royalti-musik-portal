@@ -83,7 +83,7 @@ function switchTab(tabId, focusElementId = null, updateHash = true) {
   });
 
   if (focusElementId) {
-    requestAnimationFrame(() => {
+    setTimeout(() => {
       const target = document.getElementById(focusElementId);
       if (target) {
         if (target.classList.contains("acc-item")) {
@@ -97,7 +97,7 @@ function switchTab(tabId, focusElementId = null, updateHash = true) {
           target.style.outline = "";
         }, 1600);
       }
-    });
+    }, 60);
   }
 }
 
