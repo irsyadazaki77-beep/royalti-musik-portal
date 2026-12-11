@@ -200,6 +200,9 @@ function renderTeamSection() {
 }
 
 // ---------- Render Tab 2: Regulasi ----------
+const DEFAULT_OPEN_REG_IDS = ["uu-ps-23-5", "pp-ps-4-15"];
+const DEFAULT_OPEN_QA_IDS = ["qa-1", "qa-2"];
+
 function renderRegulations() {
   const regList = document.getElementById("reg-list");
   const filtered = REGULATIONS.filter((item) => {
@@ -208,10 +211,11 @@ function renderRegulations() {
   });
 
   regList.innerHTML = filtered
-    .map(
-      (item) => `
-    <article class="acc-item ${allRegExpanded ? "open" : ""}" id="${item.id}">
-      <button type="button" class="acc-trigger" aria-expanded="${allRegExpanded ? "true" : "false"}">
+    .map((item) => {
+      const isOpen = allRegExpanded || DEFAULT_OPEN_REG_IDS.includes(item.id);
+      return `
+    <article class="acc-item ${isOpen ? "open" : ""}" id="${item.id}">
+      <button type="button" class="acc-trigger" aria-expanded="${isOpen ? "true" : "false"}">
         <div>
           <div class="acc-left">
             <span class="pill ${item.law === "UU 28/2014" ? "blue" : "green"}">${escapeHtml(item.law)}</span>
@@ -233,8 +237,8 @@ function renderRegulations() {
         </div>
       </div>
     </article>
-  `
-    )
+  `;
+    })
     .join("");
 
   attachAccordionHandlers(regList);
@@ -394,10 +398,11 @@ function renderArchTab() {
 // ---------- Render Tab 5: Q&A Dosen & Pustaka ----------
 function renderQaTab() {
   const qaList = document.getElementById("qa-list");
-  qaList.innerHTML = QA_DEFENSE.map(
-    (qa) => `
-    <article class="acc-item ${allQaExpanded ? "open" : ""}" id="${qa.id}">
-      <button type="button" class="acc-trigger" aria-expanded="${allQaExpanded ? "true" : "false"}">
+  qaList.innerHTML = QA_DEFENSE.map((qa) => {
+    const isOpen = allQaExpanded || DEFAULT_OPEN_QA_IDS.includes(qa.id);
+    return `
+    <article class="acc-item ${isOpen ? "open" : ""}" id="${qa.id}">
+      <button type="button" class="acc-trigger" aria-expanded="${isOpen ? "true" : "false"}">
         <div>
           <div class="acc-left">
             ${qa.tags.map((t) => `<span class="pill pink">${escapeHtml(t)}</span>`).join("")}
@@ -433,8 +438,8 @@ function renderQaTab() {
         </div>
       </div>
     </article>
-  `
-  ).join("");
+  `;
+  }).join("");
 
   attachAccordionHandlers(qaList);
 

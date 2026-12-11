@@ -1056,7 +1056,13 @@ mark {
   }
   .search-input {
     font-size: 16px; /* Prevents iOS Safari auto-zoom on focus */
-    padding: 10px 64px 10px 36px;
+    padding: 10px 44px 10px 36px;
+  }
+  .search-kbd {
+    display: none !important;
+  }
+  .chip-label {
+    display: none;
   }
   .quick-chips {
     flex-wrap: nowrap;

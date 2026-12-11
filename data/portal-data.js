@@ -683,8 +683,8 @@ export const REFERENCES = [
     citation:
       "Republik Indonesia. (2014). Undang-Undang Nomor 28 Tahun 2014 tentang Hak Cipta (Lembaran Negara RI Tahun 2014 Nomor 266).",
     type: "Regulasi Primer",
-    url: "https://peraturan.bpk.go.id/",
-    urlLabel: "Portal JDIH BPK (Cari: UU No. 28 Tahun 2014)"
+    url: "https://peraturan.bpk.go.id/Details/38690/uu-no-28-tahun-2014",
+    urlLabel: "Naskah Resmi JDIH BPK: UU No. 28 Tahun 2014"
   },
   {
     citation:

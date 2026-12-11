@@ -87,7 +87,7 @@
             type="search"
             id="global-search"
             class="search-input"
-            placeholder="Cari cepat saat ditanya dosen: mis. Rp70,44 M, Pasal 23, 825 K, ISWC, NO..."
+            placeholder="Cari pasal, angka, kasus, atau istilah..."
             autocomplete="off"
           />
           <span class="search-kbd" id="search-kbd">/</span>
@@ -106,7 +106,7 @@
         <button type="button" class="chip" data-query="ultimum remedium">Ultimum Remedium</button>
       </div>
 
-      <div class="mobile-swipe-hint" style="margin-bottom:4px;">← Geser tab ke kanan untuk menu lain →</div>
+      <div class="mobile-swipe-hint" style="margin-bottom:4px;">Geser tab ke kanan →</div>
       <div class="nav-tabs" role="tablist">
         <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="ringkasan">
           01 • Data Royalti &amp; Tim
@@ -149,6 +149,24 @@
 
         <!-- 3 KPI Cards -->
         <div class="grid-3" id="kpi-grid"></div>
+
+        <!-- Team Members & Presenter Guide (Slide 1) -->
+        <div class="mt-16" id="team-guide-section">
+          <div class="section-head">
+            <div>
+              <span class="pill green">Slide 1 • Panduan Tim &amp; Penyaji</span>
+              <h3 class="section-title" style="font-size: 1.2rem;">Pembagian Materi Kelompok 2 (Klik Nama untuk Poin Bicara)</h3>
+            </div>
+          </div>
+          <div class="grid-4" id="team-grid"></div>
+          <article class="nb-card mt-12" id="member-brief-card">
+            <div class="nb-card-darkhead yellow-text">
+              <span id="member-brief-title">Panduan Penyaji</span>
+              <span id="member-brief-slides">Slide</span>
+            </div>
+            <div class="nb-card-body" id="member-brief-body"></div>
+          </article>
+        </div>
 
         <!-- Visual Breakdown + Methodology Note -->
         <div class="grid-2 mt-16">
@@ -233,24 +251,6 @@
             </div>
           </div>
           <div class="grid-3" id="rm-grid"></div>
-        </div>
-
-        <!-- Team Members & Presenter Guide (Slide 1) -->
-        <div class="mt-16" id="team-guide-section">
-          <div class="section-head">
-            <div>
-              <span class="pill green">Slide 1 • Panduan Tim &amp; Penyaji</span>
-              <h3 class="section-title" style="font-size: 1.2rem;">Pembagian Materi Kelompok 2 (Klik Nama untuk Poin Bicara)</h3>
-            </div>
-          </div>
-          <div class="grid-4" id="team-grid"></div>
-          <article class="nb-card mt-12" id="member-brief-card">
-            <div class="nb-card-darkhead yellow-text">
-              <span id="member-brief-title">Panduan Penyaji</span>
-              <span id="member-brief-slides">Slide</span>
-            </div>
-            <div class="nb-card-body" id="member-brief-body"></div>
-          </article>
         </div>
       </section>
 
