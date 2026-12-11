@@ -46,11 +46,11 @@
         </div>
 
         <div class="hero-actions">
-          <button type="button" class="btn btn-yellow" id="open-qr-btn">
+          <button type="button" class="btn btn-blue" id="jump-team-btn">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v3h-3M14 20h7"/>
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
             </svg>
-            Buat QR Code Canva
+            Panduan Tim &amp; Penyaji
           </button>
           <button type="button" class="btn btn-pink" id="jump-qa-btn">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -146,14 +146,33 @@
             </div>
             <div class="nb-card-body">
               <p class="text-sm" style="margin-top:0;">
-                Dari total <strong>Rp70,44 miliar</strong> dana royalti yang belum diklaim karena pemilik hak belum teridentifikasi:
+                Perbandingan aliran royalti LMKN tahun 2025 (dalam miliar rupiah) dan rincian dana <strong>Rp70,44 M</strong> yang belum diklaim:
               </p>
+              <div class="svg-box" style="margin-bottom:12px;">
+                <svg viewBox="0 0 520 155" width="100%" style="display:block; height:auto;" role="img" aria-label="Grafik perbandingan royalti LMKN 2025">
+                  <text x="4" y="22" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700" fill="#141414">Dihimpun (&gt;200 M)</text>
+                  <rect x="150" y="8" width="320" height="20" rx="5" fill="#DCEBFF" stroke="#141414" stroke-width="2"/>
+                  <text x="476" y="22" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#141414">200+</text>
+
+                  <text x="4" y="56" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700" fill="#141414">Tersalurkan (151,83 M)</text>
+                  <rect x="150" y="42" width="243" height="20" rx="5" fill="#B7F4CE" stroke="#141414" stroke-width="2"/>
+                  <text x="400" y="56" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#141414">151,83</text>
+
+                  <text x="4" y="90" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700" fill="#141414">Unclaimed Digital</text>
+                  <rect x="150" y="76" width="87" height="20" rx="5" fill="#FFE3E8" stroke="#141414" stroke-width="2"/>
+                  <text x="244" y="90" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#141414">54,39 M (77,2%)</text>
+
+                  <text x="4" y="124" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700" fill="#141414">Unclaimed Analog</text>
+                  <rect x="150" y="110" width="26" height="20" rx="5" fill="#FDE97E" stroke="#141414" stroke-width="2"/>
+                  <text x="184" y="124" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#141414">16,05 M (22,8%)</text>
+                </svg>
+              </div>
               <div class="bar-track" aria-label="Proporsi Unclaimed Digital dan Analog">
                 <div class="bar-seg" style="width: 77.2%; background: var(--pastel-blue);">
                   Digital: Rp54,39 M (77,2%)
                 </div>
                 <div class="bar-seg" style="width: 22.8%; background: var(--pastel-yellow);">
-                  Analog: Rp16,05 M (22,8%)
+                  Analog 22,8%
                 </div>
               </div>
               <ul class="text-sm" style="padding-left: 18px; margin: 12px 0 0;">
@@ -192,15 +211,22 @@
           <div class="grid-3" id="rm-grid"></div>
         </div>
 
-        <!-- Team Members (Slide 1) -->
-        <div class="mt-16">
+        <!-- Team Members & Presenter Guide (Slide 1) -->
+        <div class="mt-16" id="team-guide-section">
           <div class="section-head">
             <div>
-              <span class="pill green">Slide 1 • Tim Penyaji</span>
-              <h3 class="section-title" style="font-size: 1.2rem;">Kelompok 2 • SI-08-03 (Penanggung Jawab Materi)</h3>
+              <span class="pill green">Slide 1 • Panduan Tim &amp; Penyaji</span>
+              <h3 class="section-title" style="font-size: 1.2rem;">Pembagian Materi Kelompok 2 (Klik Nama untuk Poin Bicara)</h3>
             </div>
           </div>
           <div class="grid-4" id="team-grid"></div>
+          <article class="nb-card mt-12" id="member-brief-card">
+            <div class="nb-card-darkhead yellow-text">
+              <span id="member-brief-title">Panduan Penyaji</span>
+              <span id="member-brief-slides">Slide</span>
+            </div>
+            <div class="nb-card-body" id="member-brief-body"></div>
+          </article>
         </div>
       </section>
 
@@ -300,6 +326,44 @@
           </div>
         </div>
 
+        <div class="svg-box mb-12">
+          <svg viewBox="0 0 920 110" width="100%" style="display:block; height:auto;" role="img" aria-label="Diagram alur arsitektur integrasi PDLM V2 dan SILM">
+            <rect x="8" y="20" width="145" height="68" rx="10" fill="#DCEBFF" stroke="#141414" stroke-width="2.2"/>
+            <text x="80" y="48" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="800" fill="#141414">Pencipta / Label</text>
+            <text x="80" y="66" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#3F3F46">ISWC • ISRC • Split</text>
+
+            <line x1="153" y1="54" x2="188" y2="54" stroke="#141414" stroke-width="2.5"/>
+            <polygon points="186,48 196,54 186,60" fill="#141414"/>
+
+            <rect x="198" y="20" width="150" height="68" rx="10" fill="#B7F4CE" stroke="#141414" stroke-width="2.2"/>
+            <text x="273" y="48" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="800" fill="#141414">PDLM V2 (DJKI)</text>
+            <text x="273" y="66" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#3F3F46">Master Katalog Lagu</text>
+
+            <line x1="354" y1="54" x2="394" y2="54" stroke="#141414" stroke-width="2.5"/>
+            <polygon points="356,48 346,54 356,60" fill="#141414"/>
+            <polygon points="392,48 402,54 392,60" fill="#141414"/>
+            <text x="374" y="43" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" fill="#141414">Open API</text>
+
+            <rect x="404" y="20" width="150" height="68" rx="10" fill="#FDE97E" stroke="#141414" stroke-width="2.2"/>
+            <text x="479" y="48" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="800" fill="#141414">SILM (LMKN)</text>
+            <text x="479" y="66" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#3F3F46">Kalkulasi &amp; Matching</text>
+
+            <line x1="560" y1="54" x2="594" y2="54" stroke="#141414" stroke-width="2.5"/>
+            <polygon points="562,48 552,54 562,60" fill="#141414"/>
+
+            <rect x="596" y="20" width="148" height="68" rx="10" fill="#FFE3E8" stroke="#141414" stroke-width="2.2"/>
+            <text x="670" y="48" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="800" fill="#141414">EO / Venue / DSP</text>
+            <text x="670" y="66" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#3F3F46">e-Setlist &amp; Fingerprint</text>
+
+            <line x1="744" y1="54" x2="770" y2="54" stroke="#141414" stroke-width="2.5"/>
+            <polygon points="768,48 778,54 768,60" fill="#141414"/>
+
+            <rect x="780" y="20" width="132" height="68" rx="10" fill="#FFFFFF" stroke="#141414" stroke-width="2.2"/>
+            <text x="846" y="48" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="800" fill="#141414">Audit &amp; LMK</text>
+            <text x="846" y="66" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#3F3F46">Forensik &amp; Distribusi</text>
+          </svg>
+        </div>
+
         <p class="text-sm muted" style="margin-top:0;">
           Klik salah satu komponen di alur arsitektur bawah ini untuk membandingkan kondisi saat ini (<em>As-Is</em>) dan rancangan solusi perbaikan (<em>To-Be</em>):
         </p>
@@ -368,8 +432,9 @@
       <div>
         <strong>Kelompok 2 • SI-08-03</strong> — BBK2BAB2 Etika Profesi, Regulasi TI &amp; HKI • S1 Sistem Informasi Telkom University 2026
       </div>
-      <div class="font-mono text-xs">
-        Portal Pendamping Data PPT Canva • Tekan <kbd>/</kbd> untuk cari cepat
+      <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+        <span class="font-mono text-xs">Tekan <kbd>/</kbd> untuk cari cepat</span>
+        <button type="button" class="btn btn-sm btn-yellow" id="open-qr-btn">QR Code Portal</button>
       </div>
     </footer>
   </div>

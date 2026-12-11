@@ -848,13 +848,26 @@ mark {
   box-shadow: var(--shadow-sm);
 }
 
-/* Team Cards (Matched to Slide 1 bottom row!) */
+/* Presenter Guide Interactive Panel */
 .member-card {
   border: var(--border);
   border-radius: var(--radius-md);
   background: var(--bg-surface);
   box-shadow: var(--shadow-sm);
   overflow: hidden;
+  text-align: left;
+  width: 100%;
+  padding: 0;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.member-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0px var(--ink);
+}
+.member-card.selected {
+  outline: 3px solid var(--ink);
+  box-shadow: 5px 5px 0px var(--ink);
+  background: #FFFDF4;
 }
 .member-head {
   padding: 7px 12px;
@@ -863,6 +876,27 @@ mark {
   text-transform: uppercase;
   letter-spacing: 0.04em;
   border-bottom: var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+}
+
+/* SVG Chart & Diagram Wrappers */
+.svg-box {
+  width: 100%;
+  overflow-x: auto;
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius-sm);
+  background: #FFFDF7;
+  padding: 12px;
+}
+
+.copy-toast {
+  font-size: 11px;
+  font-weight: 800;
+  color: #15803D;
+  margin-left: 8px;
 }
 .member-head.blue { background: var(--pastel-blue); }
 .member-head.green { background: var(--pastel-green); }

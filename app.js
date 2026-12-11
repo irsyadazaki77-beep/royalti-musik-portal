@@ -36,6 +36,7 @@ function highlightMatch(text, query) {
 let activeTab = "ringkasan";
 let activeRegFilter = "all";
 let selectedArchId = ARCH_NODES[2].id; // Default highlight: SILM Core Engine
+let selectedMemberNo = PORTAL_META.members[0].no;
 let allRegExpanded = false;
 let allQaExpanded = false;
 
@@ -104,21 +105,69 @@ function renderSummaryTab() {
     btn.addEventListener("click", () => switchTab(btn.dataset.targetTab));
   });
 
+  renderTeamSection();
+}
+
+function renderTeamSection() {
   const teamGrid = document.getElementById("team-grid");
   teamGrid.innerHTML = PORTAL_META.members
     .map(
       (m) => `
-      <article class="member-card">
-        <div class="member-head ${m.color}">ANGGOTA ${m.no} • ${escapeHtml(m.role)}</div>
+      <button type="button" class="member-card ${m.no === selectedMemberNo ? "selected" : ""}" data-member-no="${m.no}">
+        <div class="member-head ${m.color}">
+          <span>ANGGOTA ${m.no} • ${escapeHtml(m.role)}</span>
+          <span>${escapeHtml(m.slidesOwned)}</span>
+        </div>
         <div class="member-body">
           <div style="font-weight:800; font-size:0.95rem;">${escapeHtml(m.name)}</div>
           <div class="font-mono text-xs muted" style="margin:2px 0 8px;">NIM ${escapeHtml(m.nim)}</div>
           <div class="text-xs" style="color:#27272A;">${escapeHtml(m.scope)}</div>
         </div>
-      </article>
+      </button>
     `
     )
     .join("");
+
+  teamGrid.querySelectorAll(".member-card").forEach((card) => {
+    card.addEventListener("click", () => {
+      selectedMemberNo = card.dataset.memberNo;
+      renderTeamSection();
+    });
+  });
+
+  const activeMember = PORTAL_META.members.find((m) => m.no === selectedMemberNo) || PORTAL_META.members[0];
+  document.getElementById("member-brief-title").textContent = `Panduan Penyaji: ${activeMember.name} (${activeMember.role})`;
+  document.getElementById("member-brief-slides").textContent = activeMember.slidesOwned;
+
+  const linkedQas = QA_DEFENSE.filter((q) => activeMember.relatedQaIds.includes(q.id));
+  document.getElementById("member-brief-body").innerHTML = `
+    <div class="two-col-detail" style="margin-top:0;">
+      <div class="detail-box yellow">
+        <strong>Poin Kunci yang Wajib Disampaikan:</strong>
+        <ul class="text-sm" style="padding-left:18px; margin:6px 0 0;">
+          ${activeMember.talkingPoints.map((tp) => `<li style="margin-bottom:5px;">${escapeHtml(tp)}</li>`).join("")}
+        </ul>
+      </div>
+      <div class="detail-box pink">
+        <strong>Pertanyaan Rawan yang Mengarah ke Bagian Ini:</strong>
+        <div style="display:flex; flex-direction:column; gap:8px; margin-top:8px;">
+          ${linkedQas
+            .map(
+              (qa) => `
+            <button type="button" class="btn btn-sm" style="justify-content:flex-start; text-align:left;" data-jump-qa="${qa.id}">
+              → ${escapeHtml(qa.question.slice(0, 95))}${qa.question.length > 95 ? "..." : ""}
+            </button>
+          `
+            )
+            .join("")}
+        </div>
+      </div>
+    </div>
+  `;
+
+  document.querySelectorAll("[data-jump-qa]").forEach((btn) => {
+    btn.addEventListener("click", () => switchTab("qa", btn.dataset.jumpQa));
+  });
 }
 
 // ---------- Render Tab 2: Regulasi ----------
@@ -332,6 +381,10 @@ function renderQaTab() {
         <div class="detail-box green" style="margin-top:12px;">
           <strong>Kunci Jawaban Berbasis Data:</strong><br />
           ${escapeHtml(qa.answer)}
+          <div class="mt-12" style="display:flex; align-items:center;">
+            <button type="button" class="btn btn-sm btn-yellow copy-qa-btn" data-copy-qa="${qa.id}">Salin Poin Jawaban</button>
+            <span class="copy-toast hidden" id="toast-${qa.id}">Tersalin!</span>
+          </div>
         </div>
       </div>
     </article>
@@ -339,6 +392,21 @@ function renderQaTab() {
   ).join("");
 
   attachAccordionHandlers(qaList);
+
+  qaList.querySelectorAll(".copy-qa-btn").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const qa = QA_DEFENSE.find((item) => item.id === btn.dataset.copyQa);
+      if (!qa || !navigator.clipboard) return;
+      try {
+        await navigator.clipboard.writeText(`${qa.question}\n\nJawaban: ${qa.answer} (${qa.ref})`);
+        const toast = document.getElementById(`toast-${qa.id}`);
+        if (toast) {
+          toast.classList.remove("hidden");
+          setTimeout(() => toast.classList.add("hidden"), 1500);
+        }
+      } catch (_) {}
+    });
+  });
 
   const refsEl = document.getElementById("refs-list");
   refsEl.innerHTML = `
@@ -686,7 +754,12 @@ function init() {
     }
   });
 
-  // Jump to Q&A
+  // Jump to Team Guide & Q&A
+  document.getElementById("jump-team-btn").addEventListener("click", () => {
+    switchTab("ringkasan");
+    document.getElementById("team-guide-section").scrollIntoView({ behavior: "smooth" });
+  });
+
   document.getElementById("jump-qa-btn").addEventListener("click", () => {
     switchTab("qa");
     document.getElementById("panel-qa").scrollIntoView({ behavior: "smooth" });

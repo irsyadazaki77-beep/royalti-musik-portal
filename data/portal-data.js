@@ -16,7 +16,14 @@ export const PORTAL_META = {
       name: "Zaki Irsyada Putra",
       nim: "108052500069",
       color: "blue",
-      scope: "Latar Belakang, Kesenjangan Data Royalti, Rumusan Masalah & Tujuan"
+      slidesOwned: "Slide 1, 2 & 3",
+      scope: "Latar Belakang, Kesenjangan Data Royalti, Rumusan Masalah & Tujuan",
+      talkingPoints: [
+        "Buka dengan kontras data LMKN 2025: >Rp200 M berhasil dihimpun, Rp151,83 M tersalurkan ke 16.332 pemilik hak, tapi Rp70,44 M masih mengendap (unclaimed).",
+        "Tekankan bahwa 77,2% dana unclaimed (Rp54,39 M) berasal dari kanal digital—artinya masalah utamanya ada pada tata kelola data & identifikasi pemilik hak.",
+        "Jembatani ke Bab II: selain masalah data, muncul konflik norma direct licensing vs kolektif (kasus Ari Bias vs Agnez Mo) serta belum adanya formula tarif streaming Spotify."
+      ],
+      relatedQaIds: ["qa-1", "qa-6"]
     },
     {
       no: "02",
@@ -24,7 +31,14 @@ export const PORTAL_META = {
       name: "Deva Mahendra Putra",
       nim: "108052500025",
       color: "green",
-      scope: "Konsep Dasar UU No. 28/2014, PP No. 56/2021 & Implikasi SI"
+      slidesOwned: "Slide 4 & 5",
+      scope: "Konsep Dasar UU No. 28/2014, PP No. 56/2021 & Implikasi SI",
+      talkingPoints: [
+        "Jelaskan sifat deklaratif Hak Cipta (Ps. 1:1): hak lahir otomatis saat karya berwujud nyata, sedangkan pencatatan DJKI (Ps. 64–72) bersifat sukarela sebagai prima facie evidence.",
+        "Bedakan Hak Moral (abadi, Ps. 4–5 → wajib jaga integritas metadata) dan Hak Ekonomi (Ps. 8–9 → dasar kontrol akses/DRM).",
+        "Soroti Pasal 23(5) UUHC & PP 56/2021: pertunjukan komersial boleh tanpa izin awal asal bayar royalti satu pintu via LMKN, didukung PDLM (DJKI) dan SILM (LMKN)."
+      ],
+      relatedQaIds: ["qa-2", "qa-5"]
     },
     {
       no: "03",
@@ -32,7 +46,14 @@ export const PORTAL_META = {
       name: "Muhammad Nabil Al Hakim",
       nim: "108052500050",
       color: "pink",
-      scope: "Kronologi Sengketa 'Bilang Saja' (2023–2026), Putusan & Celah Sistem"
+      slidesOwned: "Slide 6 & 7",
+      scope: "Kronologi Sengketa 'Bilang Saja' (2023–2026), Putusan & Celah Sistem",
+      talkingPoints: [
+        "Rangkum kronologi cepat: 3 konser Mei 2023 → Somasi/Pidana 2024 → PN Niaga 92/2024 menghukum Agnez Mo Rp1,5 M → MA 825 K/2025 menganulir karena error in persona.",
+        "Tegaskan Putusan MK 37/PUU-XXIII/2025: frasa 'Setiap Orang' Ps. 23(5) mencakup penyelenggara pertunjukan komersial, dan Ps. 113 bersifat ultimum remedium.",
+        "Jelaskan kenapa gugatan Rp4,9 M ke HW Group (Jun 2026) dinyatakan NO (kurang pihak/plurium litis consortium), lalu hubungkan ke 3 celah SI: PDLM–SILM, setlist manual, dan fragmentasi data."
+      ],
+      relatedQaIds: ["qa-3", "qa-4"]
     },
     {
       no: "04",
@@ -40,7 +61,14 @@ export const PORTAL_META = {
       name: "Noufal Praydanasyach Pattipeiluhu",
       nim: "108052500140",
       color: "yellow",
-      scope: "Implikasi Profesi SI, Etika Deteksi/Forensik & Arsitektur PDLM–SILM"
+      slidesOwned: "Slide 8, 9 & 10",
+      scope: "Implikasi Profesi SI, Etika Deteksi/Forensik & Arsitektur PDLM–SILM",
+      talkingPoints: [
+        "Pecah 4 peran SI: (1) DBA/Analyst menyambungkan PDLM–SILM via ISWC/ISRC; (2) AI/Software Dev menjaga akurasi audio fingerprinting agar minim false positive; (3) InfoSec/Forensics mengamankan playback logs.",
+        "Sampaikan saran konkret: selesaikan Open API PDLM V2–SILM, wajibkan e-setlist & pencatatan badan hukum EO sebelum konser, serta terapkan security by design.",
+        "Tutup dengan kesimpulan utama dan arahkan dosen/audiens ke QR Portal Data untuk rincian pasal, putusan, dan referensi."
+      ],
+      relatedQaIds: ["qa-5", "qa-7", "qa-8"]
     }
   ]
 };
