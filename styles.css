@@ -111,6 +111,11 @@ main, .tab-panel {
   flex-wrap: wrap;
 }
 
+.window-topbar.team-active {
+  background: var(--dark-header);
+  color: var(--pastel-yellow);
+}
+
 .window-dots {
   display: flex;
   align-items: center;

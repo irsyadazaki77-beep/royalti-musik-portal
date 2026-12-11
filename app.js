@@ -33,12 +33,26 @@ function highlightMatch(text, query) {
 }
 
 // ---------- State ----------
+const TEAM_PASS_HASH = "b05949ab55ca3e1a895c2db56d412bfbedc0747f4245a1f7f67dddd02252cdb6";
+let isTeamMode = sessionStorage.getItem("k2_team_unlocked") === "1";
 let activeTab = "ringkasan";
 let activeRegFilter = "all";
 let selectedArchId = ARCH_NODES[2].id; // Default highlight: SILM Core Engine
 let selectedMemberNo = PORTAL_META.members[0].no;
 let allRegExpanded = false;
 let allQaExpanded = false;
+
+async function sha256Hex(text) {
+  if (window.crypto && window.crypto.subtle && window.isSecureContext) {
+    const buf = new TextEncoder().encode(text);
+    const hashBuf = await window.crypto.subtle.digest("SHA-256", buf);
+    return Array.from(new Uint8Array(hashBuf))
+      .map((b) => b.toString(16).padStart(2, "0"))
+      .join("");
+  }
+  // Fallback for non-HTTPS local preview if subtle is unavailable
+  return text === "si0803k2" ? TEAM_PASS_HASH : "";
+}
 
 const VALID_TABS = ["ringkasan", "regulasi", "kasus", "arsitektur", "qa"];
 
@@ -138,6 +152,38 @@ function renderSummaryTab() {
 
 function renderTeamSection() {
   const teamGrid = document.getElementById("team-grid");
+  const briefCard = document.getElementById("member-brief-card");
+  const sectionPill = document.getElementById("team-section-pill");
+  const sectionTitle = document.getElementById("team-section-title");
+
+  if (!isTeamMode) {
+    sectionPill.textContent = "Slide 1 • Penyusun";
+    sectionTitle.textContent = "Tim Penyusun Kelompok 2";
+    briefCard.classList.add("hidden");
+    teamGrid.innerHTML = PORTAL_META.members
+      .map(
+        (m) => `
+      <article class="member-card" style="cursor:default;">
+        <div class="member-head ${m.color}">
+          <span>ANGGOTA ${m.no} • ${escapeHtml(m.role)}</span>
+          <span>${escapeHtml(m.slidesOwned)}</span>
+        </div>
+        <div class="member-body">
+          <div style="font-weight:800; font-size:0.95rem;">${escapeHtml(m.name)}</div>
+          <div class="font-mono text-xs muted" style="margin:2px 0 8px;">NIM ${escapeHtml(m.nim)}</div>
+          <div class="text-xs" style="color:#27272A;">${escapeHtml(m.scope)}</div>
+        </div>
+      </article>
+    `
+      )
+      .join("");
+    return;
+  }
+
+  sectionPill.textContent = "Mode Tim • Slide 1";
+  sectionTitle.textContent = "Panduan Tim (Klik Nama)";
+  briefCard.classList.remove("hidden");
+
   teamGrid.innerHTML = PORTAL_META.members
     .map(
       (m) => `
@@ -568,20 +614,41 @@ function buildSearchIndex() {
     })
   );
 
-  QA_DEFENSE.forEach((q) =>
-    index.push({
-      tab: "qa",
-      targetId: q.id,
-      section: "Bank Q&A Dosen",
-      title: q.question,
-      text: `${q.answer} ${q.ref}`
-    })
-  );
+  if (isTeamMode) {
+    QA_DEFENSE.forEach((q) =>
+      index.push({
+        tab: "qa",
+        targetId: q.id,
+        section: "Bank Q&A Tim",
+        title: q.question,
+        text: `${q.answer} ${q.ref} ${(q.tags || []).join(" ")}`
+      })
+    );
+    PORTAL_META.members.forEach((m) =>
+      index.push({
+        tab: "ringkasan",
+        targetId: "team-guide-section",
+        section: `Panduan ${m.name}`,
+        title: `${m.name} (${m.role} • ${m.slidesOwned})`,
+        text: m.talkingPoints.join(" ")
+      })
+    );
+  } else {
+    REFERENCES.forEach((r) =>
+      index.push({
+        tab: "qa",
+        targetId: "refs-section",
+        section: "Daftar Pustaka",
+        title: r.type,
+        text: r.citation
+      })
+    );
+  }
 
   return index;
 }
 
-const SEARCH_INDEX = buildSearchIndex();
+let SEARCH_INDEX = buildSearchIndex();
 
 function runGlobalSearch(rawQuery) {
   const query = rawQuery.trim();
@@ -752,6 +819,43 @@ function downloadQrPng() {
   link.click();
 }
 
+function applyPortalMode() {
+  const topbar = document.getElementById("window-topbar");
+  const topbarMeta = document.getElementById("topbar-meta");
+  const logoutBtn = document.getElementById("team-logout-btn");
+  const loginOpenBtn = document.getElementById("open-team-login-btn");
+  const tabQaBtn = document.getElementById("tab-btn-qa");
+  const qaWrapper = document.getElementById("team-qa-wrapper");
+  const refsSection = document.getElementById("refs-section");
+  const heroBtn1 = document.getElementById("hero-btn-1");
+  const heroBtn2 = document.getElementById("hero-btn-2");
+
+  topbar.classList.toggle("team-active", isTeamMode);
+  logoutBtn.classList.toggle("hidden", !isTeamMode);
+  loginOpenBtn.classList.toggle("hidden", isTeamMode);
+  qaWrapper.classList.toggle("hidden", !isTeamMode);
+  refsSection.classList.toggle("mt-16", isTeamMode);
+
+  if (isTeamMode) {
+    topbarMeta.textContent = "MODE TIM AKTIF • KELOMPOK 2";
+    tabQaBtn.innerHTML = `05 • Bank Q&amp;A &amp; Pustaka <span class="tab-badge">${QA_DEFENSE.length}</span>`;
+    heroBtn1.textContent = "Panduan Tim & Penyaji";
+    heroBtn2.textContent = `Bank Q&A (${QA_DEFENSE.length} Soal)`;
+  } else {
+    topbarMeta.textContent = "SI-08-03 • KELOMPOK 2";
+    tabQaBtn.textContent = "05 • Pustaka";
+    heroBtn1.textContent = "Matriks Regulasi (11)";
+    heroBtn2.textContent = "Studi Kasus “Bilang Saja”";
+  }
+
+  renderTeamSection();
+  SEARCH_INDEX = buildSearchIndex();
+  const searchInput = document.getElementById("global-search");
+  if (searchInput && searchInput.value.trim()) {
+    runGlobalSearch(searchInput.value);
+  }
+}
+
 // ---------- Init & Wire Events ----------
 function init() {
   renderSummaryTab();
@@ -759,6 +863,7 @@ function init() {
   renderCaseTab();
   renderArchTab();
   renderQaTab();
+  applyPortalMode();
 
   // Tab buttons
   document.querySelectorAll(".tab-btn").forEach((btn) => {
@@ -842,19 +947,71 @@ function init() {
     }
     if (e.key === "Escape") {
       document.getElementById("qr-modal").classList.remove("open");
+      document.getElementById("team-login-modal").classList.remove("open");
     }
   });
 
-  // Jump to Team Guide & Q&A
-  document.getElementById("jump-team-btn").addEventListener("click", () => {
-    switchTab("ringkasan");
-    document.getElementById("team-guide-section").scrollIntoView({ behavior: "smooth" });
+  // Hero action buttons (behave differently for Public vs Team mode)
+  document.getElementById("hero-btn-1").addEventListener("click", () => {
+    if (isTeamMode) {
+      switchTab("ringkasan", "team-guide-section");
+    } else {
+      switchTab("regulasi");
+    }
   });
 
-  document.getElementById("jump-qa-btn").addEventListener("click", () => {
-    switchTab("qa");
-    document.getElementById("panel-qa").scrollIntoView({ behavior: "smooth" });
+  document.getElementById("hero-btn-2").addEventListener("click", () => {
+    if (isTeamMode) {
+      switchTab("qa");
+    } else {
+      switchTab("kasus");
+    }
   });
+
+  // Team Login / Logout Modal
+  const teamModal = document.getElementById("team-login-modal");
+  const teamPassInput = document.getElementById("team-password-input");
+  const teamLoginErr = document.getElementById("team-login-error");
+
+  document.getElementById("open-team-login-btn").addEventListener("click", () => {
+    teamLoginErr.classList.add("hidden");
+    teamPassInput.value = "";
+    teamModal.classList.add("open");
+    setTimeout(() => teamPassInput.focus(), 50);
+  });
+  document.getElementById("close-team-login-btn").addEventListener("click", () => {
+    teamModal.classList.remove("open");
+  });
+  teamModal.addEventListener("click", (e) => {
+    if (e.target === teamModal) teamModal.classList.remove("open");
+  });
+  document.getElementById("team-login-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const entered = teamPassInput.value.trim();
+    const hashed = await sha256Hex(entered);
+    if (hashed === TEAM_PASS_HASH) {
+      isTeamMode = true;
+      sessionStorage.setItem("k2_team_unlocked", "1");
+      teamModal.classList.remove("open");
+      applyPortalMode();
+      switchTab("qa");
+    } else {
+      teamLoginErr.classList.remove("hidden");
+      teamPassInput.select();
+    }
+  });
+  document.getElementById("team-logout-btn").addEventListener("click", () => {
+    isTeamMode = false;
+    sessionStorage.removeItem("k2_team_unlocked");
+    applyPortalMode();
+    switchTab("ringkasan");
+  });
+
+  // Auto-open login modal if visited via ?mode=tim or #tim
+  if (!isTeamMode && (window.location.search.includes("mode=tim") || window.location.hash === "#tim")) {
+    teamModal.classList.add("open");
+    setTimeout(() => teamPassInput.focus(), 50);
+  }
 
   // QR Modal
   const qrModal = document.getElementById("qr-modal");

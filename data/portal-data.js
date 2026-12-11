@@ -603,6 +603,26 @@ export const GLOSSARY = [
     term: "Deklaratif vs Konstitutif & Prima Facie Evidence",
     category: "Konsep HKI",
     desc: "Hak cipta bersifat deklaratif (otomatis lahir saat karya diwujudkan nyata), berbeda dengan paten/merek yang konstitutif (baru lahir setelah didaftarkan). Pencatatan DJKI bersifat sukarela namun menjadi prima facie evidence (bukti awal yang kuat) di pengadilan."
+  },
+  {
+    term: "Direct License vs Blanket License",
+    category: "Model Lisensi",
+    desc: "Direct license adalah izin langsung dari pencipta/pemegang hak kepada pengguna dengan tarif negosiasi pribadi. Blanket license adalah lisensi kolektif satu pintu lewat LMK/LMKN yang memberi hak memutar seluruh katalog anggota LMK dengan tarif standar."
+  },
+  {
+    term: "Performing Rights vs Mechanical Rights",
+    category: "Hak Ekonomi Musik",
+    desc: "Performing rights adalah hak atas pertunjukan/pemutaran lagu di ruang publik (konser, kafe, TV, radio, streaming interaktif). Mechanical rights adalah hak atas penggandaan/reproduksi karya dalam media fisik atau unduhan digital."
+  },
+  {
+    term: "Delik Aduan (Pasal 120 UUHC)",
+    category: "Hukum Pidana HKI",
+    desc: "Tindak pidana hak cipta dalam Pasal 113 merupakan delik aduan—artinya aparat penegak hukum hanya dapat memproses perkara pidana apabila ada pengaduan resmi dari pencipta atau pemegang hak cipta yang dirugikan."
+  },
+  {
+    term: "Split Sheet & Metadata Katalog",
+    category: "Tata Kelola Data",
+    desc: "Dokumen/data pembagian persentase kepemilikan royalti antar penulis lagu, komposer, dan produser. Tanpa split sheet dan metadata standar (ISWC/ISRC) yang sinkron antara agregator dan LMK, royalti berisiko masuk ke kolam unclaimed."
   }
 ];
 
@@ -675,6 +695,114 @@ export const QA_DEFENSE = [
       "Dalam sengketa pertunjukan atau streaming, sering terjadi perdebatan apakah sebuah lagu benar-benar diputar, berapa kali, di venue mana, dan siapa penyelenggaranya. InfoSec & Digital Forensics berperan memastikan log pemutaran dan transaksi lisensi dicatat dalam audit trail yang aman dari manipulasi (integrity, timestamping, access control), sehingga memenuhi syarat keautentikan bukti elektronik di pengadilan.",
     ref: "Slide 5 & 8 • UU 28/2014 Ps. 113",
     relatedRegIds: ["uu-ps-113"]
+  },
+  {
+    id: "qa-9",
+    question: "“Apa perbedaan mendasar antara Hak Moral dan Hak Ekonomi dalam UU No. 28/2014, serta dampaknya ke database sistem?”",
+    tags: ["Slide 4", "Hak Moral vs Ekonomi"],
+    answer:
+      "Hak Moral (Ps. 4–5) melekat abadi pada pencipta meski hak ekonominya sudah dijual ke label/publisher—pencipta tetap berhak mencantumkan nama dan menolak modifikasi yang merusak reputasi. Hak Ekonomi (Ps. 8–9) adalah hak meraih manfaat finansial yang bisa dialihkan. Implikasi SI: database katalog tidak boleh menimpa/menghapus field nama pencipta saat hak ekonomi berpindah tangan (metadata integrity).",
+    ref: "Slide 4 & 5 • UU 28/2014 Ps. 4–5, 8–9",
+    relatedRegIds: ["uu-ps-4-5", "uu-ps-8-9"]
+  },
+  {
+    id: "qa-10",
+    question: "“Jika Hak Cipta bersifat deklaratif (otomatis), buat apa pencipta mencatatkan karyanya di DJKI (Pasal 64–72)?”",
+    tags: ["Slide 4", "Pencatatan DJKI"],
+    answer:
+      "Pencatatan di DJKI memang sukarela dan bukan syarat lahirnya hak cipta (berbeda dengan merek/paten yang konstitutif). Namun surat pencatatan ciptaan berfungsi sebagai prima facie evidence (alat bukti awal terkuat) bila terjadi sengketa kepemilikan, sekaligus menjadi sumber resmi yang wajib masuk ke PDLM sesuai Pasal 5 PP No. 56/2021 untuk memvalidasi klaim royalti.",
+    ref: "Slide 4 • UU 28/2014 Ps. 64–72 • PP 56/2021 Ps. 5",
+    relatedRegIds: ["uu-ps-64-72", "pp-ps-4-15"]
+  },
+  {
+    id: "qa-11",
+    question: "“Kenapa di Indonesia ada dua LMKN dan banyak LMK? Apa bedanya fungsi LMKN dan LMK?”",
+    tags: ["Slide 5", "Kelembagaan"],
+    answer:
+      "Sesuai UU No. 28/2014 Ps. 87–93, terdapat dua LMKN: LMKN Pencipta dan LMKN Hak Terkait (pelaku pertunjukan & produser fonogram). LMKN berperan sebagai koordinator satu pintu penarikan/penghimpunan royalti layanan publik dari pengguna komersial (kafe, hotel, konser) dan pengelola SILM. Sementara LMK adalah organisasi nirlaba tempat pencipta/pemilik hak bernaung sebagai anggota yang menyalurkan dana dari LMKN ke rekening masing-masing anggota.",
+    ref: "Slide 5 • UU 28/2014 Ps. 87–93 • PP 56/2021 Ps. 3",
+    relatedRegIds: ["uu-ps-87-93", "pp-ps-3"]
+  },
+  {
+    id: "qa-12",
+    question: "“Bagaimana jaminan akuntabilitas agar dana royalti tidak disalahgunakan oleh LMK/LMKN?”",
+    tags: ["Slide 5", "Audit & 20%"],
+    answer:
+      "UU No. 28/2014 Pasal 87–93 mewajibkan LMK berbadan hukum nirlaba, diaudit secara berkala oleh akuntan publik dengan hasil yang diumumkan ke masyarakat, dan membatasi penggunaan dana operasional maksimal 20% dari total royalti yang dihimpun setiap tahun (Pasal 91 ayat 1). Jika melanggar, Menteri dapat menjatuhkan sanksi administratif hingga pencabutan izin operasional (Pasal 92).",
+    ref: "Slide 5 • UU 28/2014 Ps. 87–93",
+    relatedRegIds: ["uu-ps-87-93"]
+  },
+  {
+    id: "qa-13",
+    question: "“Mengapa penggunaan musik di platform streaming seperti Spotify disebut belum efektif dikelola via LMKN menurut Handradjasa et al. (2023)?”",
+    tags: ["Slide 2", "Spotify & Tarif"],
+    answer:
+      "Kajian Handradjasa et al. (2023) menyoroti bahwa meskipun PP No. 56/2021 telah terbit, mekanisme distribusi royalti streaming digital (DSP) melalui LMKN belum berjalan efektif karena belum adanya formula kalkulasi tarif streaming yang baku dan disepakati secara transparan, serta belum sinkronnya pelaporan data pemutaran (playback data) antara platform digital, agregator, dan SILM.",
+    ref: "Slide 2 & 9 • Handradjasa et al. (2023)",
+    relatedRegIds: ["pp-ps-4-15"]
+  },
+  {
+    id: "qa-14",
+    question: "“Siapa saja pihak yang wajib membayar royalti menurut PP No. 56/2021? Apakah acara kampus atau non-profit kena?”",
+    tags: ["Slide 5", "PP 56/2021 Ps. 3"],
+    answer:
+      "PP No. 56/2021 Pasal 3 ayat (1)–(2) mewajibkan pembayaran royalti untuk penggunaan secara komersial dalam 14 bentuk layanan publik komersial (seperti konser musik berbayar/komersial, kafe, restoran, kelab malam/diskotek, hotel, bioskop, TV/radio, bank/kantor, pertokoan, karaoke). Acara non-komersial/pendidikan tanpa pungutan atau tujuan komersial memiliki batasan pengecualian (fair use/pembatasan hak cipta dalam UUHC).",
+    ref: "Slide 5 • PP 56/2021 Ps. 3",
+    relatedRegIds: ["pp-ps-3"]
+  },
+  {
+    id: "qa-15",
+    question: "“Apa dampak Putusan MK No. 37/PUU-XXIII/2025 bagi musisi dan penyelenggara acara ke depan?”",
+    tags: ["Slide 6 & 7", "Putusan MK"],
+    answer:
+      "Ada dua kepastian hukum besar: (1) Penyanyi/musisi tidak lagi dihantui ketakutan digugat pribadi atas kewajiban royalti pertunjukan komersial karena MK menegaskan frasa 'Setiap Orang' di Pasal 23(5) mencakup penyelenggara pertunjukan komersial (EO/promotor/venue); (2) Ancaman pidana Pasal 113 wajib ditempatkan sebagai ultimum remedium dengan mendahulukan jalur perdata/administratif dan restorative justice.",
+    ref: "Slide 6 & 7 • Putusan MK 37/PUU-XXIII/2025",
+    relatedRegIds: ["uu-ps-23-5", "uu-ps-113"]
+  },
+  {
+    id: "qa-16",
+    question: "“Kenapa dalam kasus ‘Bilang Saja’ juga muncul gugatan pidana ke Bareskrim Polri? Bukannya itu sengketa perdata?”",
+    tags: ["Slide 6", "Pidana Ps. 113"],
+    answer:
+      "Pada 19 Juni 2024, Ari Bias melaporkan dugaan pelanggaran Pasal 113 ayat (2) UUHC ke Bareskrim Polri karena UU No. 28/2014 memang memuat sanksi pidana (delik aduan, Ps. 120) untuk penggunaan hak ekonomi secara komersial tanpa izin. Namun Putusan MK 37/PUU-XXIII/2025 kemudian menegaskan prinsip ultimum remedium agar kasus sengketa royalti pertunjukan tidak langsung dikriminalisasi.",
+    ref: "Slide 5, 6, 7 • UU 28/2014 Ps. 113",
+    relatedRegIds: ["uu-ps-113"]
+  },
+  {
+    id: "qa-17",
+    question: "“Bagaimana hubungan antara Open API PDLM V2–SILM dengan pengurangan dana Rp70,44 M unclaimed royalty?”",
+    tags: ["Slide 7 & 9", "Open API"],
+    answer:
+      "Saat ini data pendaftaran karya ada di DJKI (PDLM), sementara data pemutaran/setlist dan uang masuk ada di LMKN/LMK/agregator (SILM). Dengan Open API terstandar berbasis kode ISWC/ISRC, setiap kali uang royalti masuk dari streaming atau konser, SILM otomatis melakukan query ke PDLM V2 untuk mencocokkan ID lagu dengan pemilik hak & LMK penyalurnya, sehingga dana tidak mengendap.",
+    ref: "Slide 7 & 9 • PP 56/2021 Ps. 5–8, 22",
+    relatedRegIds: ["pp-ps-4-15", "pp-ps-22"]
+  },
+  {
+    id: "qa-18",
+    question: "“Apa risiko etis dari penerapan DRM (Digital Rights Management) yang terlalu ketat di platform musik?”",
+    tags: ["Slide 8", "Etika DRM"],
+    answer:
+      "Software Developer harus menyeimbangkan perlindungan hak ekonomi (Ps. 8–9) dengan hak pengguna. DRM yang terlalu agresif atau invasif berisiko melanggar privasi pengguna (pelacakan berlebih), menghambat aksesibilitas, atau memblokir penggunaan wajar (fair use) seperti kutipan pendidikan, kritik, dan riset non-komersial.",
+    ref: "Slide 8 • Subbab 2.3.1",
+    relatedRegIds: ["uu-ps-8-9"]
+  },
+  {
+    id: "qa-19",
+    question: "“Bagaimana mekanisme e-Setlist mencegah sengketa seperti Agnez Mo & HW Group terulang?”",
+    tags: ["Slide 7 & 9", "e-Setlist"],
+    answer:
+      "Jika EO/promotor wajib mendaftarkan badan hukum penyelenggara utama dan mengunggah daftar lagu (e-setlist) ke SILM sebelum atau tepat setelah konser disertai pelunasan lisensi kolektif, maka (1) identitas subjek hukum penanggung jawab tercatat jelas (mencegah error in persona / NO kurang pihak), dan (2) pencipta bisa memantau pemakaian lagunya secara real-time tanpa menunggu 1 tahun.",
+    ref: "Slide 7 & 9 • PP 56/2021 Ps. 3",
+    relatedRegIds: ["pp-ps-3", "pp-ps-4-15"]
+  },
+  {
+    id: "qa-20",
+    question: "“Apa kesimpulan paling penting yang bisa dibawa pulang oleh mahasiswa Sistem Informasi dari studi kasus ini?”",
+    tags: ["Slide 10", "Kesimpulan"],
+    answer:
+      "Regulasi yang baik (UU 28/2014 & PP 56/2021) tidak akan efektif tanpa tata kelola Sistem Informasi yang andal. Profesi SI memegang kunci solusi lewat integrasi basis data (PDLM–SILM via ISWC/ISRC), etika perancangan AI/DRM, serta pengamanan audit trail & playback logs agar keadilan ekonomi bagi pencipta musik benar-benar terwujud.",
+    ref: "Slide 8, 9, 10",
+    relatedRegIds: ["pp-ps-4-15", "uu-ps-113"]
   }
 ];
 
