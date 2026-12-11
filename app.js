@@ -110,8 +110,7 @@ function renderSummaryTab() {
       <div class="kpi-value">${escapeHtml(kpi.value)}</div>
       <div class="kpi-label">${escapeHtml(kpi.label)}</div>
       <p class="kpi-desc">${escapeHtml(kpi.desc)}</p>
-      <p class="text-xs" style="margin:0 0 10px; color:#27272A;">${escapeHtml(kpi.detailNote)}</p>
-      <span class="kpi-source">Sumber: ${escapeHtml(kpi.source)}</span>
+      <span class="kpi-source">${escapeHtml(kpi.source)}</span>
     </article>
   `
   ).join("");
@@ -172,13 +171,13 @@ function renderTeamSection() {
   document.getElementById("member-brief-body").innerHTML = `
     <div class="two-col-detail" style="margin-top:0;">
       <div class="detail-box yellow">
-        <strong>Poin Kunci yang Wajib Disampaikan:</strong>
+        <strong>Poin Bicara:</strong>
         <ul class="text-sm" style="padding-left:18px; margin:6px 0 0;">
           ${activeMember.talkingPoints.map((tp) => `<li style="margin-bottom:5px;">${escapeHtml(tp)}</li>`).join("")}
         </ul>
       </div>
       <div class="detail-box pink">
-        <strong>Pertanyaan Pendalaman Terkait:</strong>
+        <strong>Pertanyaan Terkait:</strong>
         <div style="display:flex; flex-direction:column; gap:8px; margin-top:8px;">
           ${linkedQas
             .map(
@@ -222,7 +221,7 @@ function renderRegulations() {
             <span class="pill yellow font-mono">${escapeHtml(item.pasal)}</span>
             <span class="acc-title">${escapeHtml(item.title)}</span>
           </div>
-          <div class="acc-sub">${escapeHtml(item.slideRef)} • Klik untuk lihat bunyi pasal &amp; implikasi SI</div>
+          <div class="acc-sub">${escapeHtml(item.slideRef)}</div>
         </div>
         <span class="acc-chevron" aria-hidden="true">▾</span>
       </button>
