@@ -785,6 +785,21 @@ function init() {
   qrUrlInput.addEventListener("input", (e) => renderQrCode(e.target.value));
   document.getElementById("qr-download-svg").addEventListener("click", downloadQrSvg);
   document.getElementById("qr-download-png").addEventListener("click", downloadQrPng);
+
+  // Mobile floating back-to-search/menu button
+  const mobileFab = document.getElementById("mobile-fab");
+  if (mobileFab) {
+    window.addEventListener(
+      "scroll",
+      () => {
+        mobileFab.classList.toggle("visible", window.scrollY > 380);
+      },
+      { passive: true }
+    );
+    mobileFab.addEventListener("click", () => {
+      document.querySelector(".command-deck").scrollIntoView({ behavior: "smooth" });
+    });
+  }
 }
 
 init();
