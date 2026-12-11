@@ -33,7 +33,7 @@ function highlightMatch(text, query) {
 }
 
 // ---------- State ----------
-const TEAM_PASS_HASH = "b05949ab55ca3e1a895c2db56d412bfbedc0747f4245a1f7f67dddd02252cdb6";
+const TEAM_PASS_HASH = "6e0847f64f96bd56a47260fdc3722fb57e0b8e0d3e7b9d6ccfe68ac48129e735";
 let isTeamMode = sessionStorage.getItem("k2_team_unlocked") === "1";
 let activeTab = "ringkasan";
 let activeRegFilter = "all";
@@ -51,7 +51,7 @@ async function sha256Hex(text) {
       .join("");
   }
   // Fallback for non-HTTPS local preview if subtle is unavailable
-  return text === "si0803k2" ? TEAM_PASS_HASH : "";
+  return text === "zakiganteng" ? TEAM_PASS_HASH : "";
 }
 
 const VALID_TABS = ["ringkasan", "regulasi", "kasus", "arsitektur", "qa"];
